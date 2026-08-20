@@ -39,4 +39,10 @@ Esta automação eliminou a dependência de geradores online de terceiros que mu
    - Clique em **Salvar Imagem** para exportar em formato `.png`.
 
 ---
-*Desenvolvido por Jonatan Filippi Severo | Especialista em Automação e Infraestrutura*
+
+## 👨‍💻 INFORMAÇÕES DE AUTORIA & SUPORTE TÉCNICO
+Para dúvidas arquiteturais, solicitações de alterações ou suporte técnico nesta solução:
+- **Desenvolvedor Principal:** Jonatan Severo
+- 📧 **E-mail de Suporte:** [suporte.saav@saavedra.com.br](mailto:suporte.saav@saavedra.com.br)
+- 💼 **Perfil Profissional LinkedIn:** [linkedin.com/in/jonatanfsevero](https://www.linkedin.com/in/jonatanfsevero/)
+- 🏢 **Unidade de Negócio:** Saavedra Suporte Web

@@ -50,7 +50,7 @@ python -m pytest
 ### Processo de Compilação (Build Executável)
 Para gerar o binário executável portátil no Windows:
 ```bash
-pyinstaller --noconfirm --onedir --windowed --name Enterprise_QR_Gen --collect-all customtkinter run.py
+pyinstaller --noconfirm --onedir --windowed --name Enterprise_QR_Gen --paths src --collect-all customtkinter run.py
 ```
 O pacote compilado estará disponível em `dist/Enterprise_QR_Gen/Enterprise_QR_Gen.exe`.
 

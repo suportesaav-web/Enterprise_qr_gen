@@ -143,7 +143,7 @@ https://saavedra.com.br/atendimento,qr_suporte_web</code></pre>
   <section id="build-e-deploy">
     <h2>📦 5. Compilação Standalone (PyInstaller)</h2>
     <p>Para gerar o executável <code>.exe</code> independente para Windows:</p>
-    <pre><code>pyinstaller --noconfirm --onedir --windowed --collect-all customtkinter run.py</code></pre>
+    <pre><code>pyinstaller --noconfirm --onedir --windowed --name Enterprise_QR_Gen --paths src --collect-all customtkinter run.py</code></pre>
     <p>O binário final será gerado dentro da pasta <code>dist/run/run.exe</code>.</p>
   </section>
 

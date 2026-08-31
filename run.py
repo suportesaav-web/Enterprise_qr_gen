@@ -4,8 +4,11 @@
 import os
 import sys
 
-# Adiciona o diretório src ao path do Python
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+# Quando rodando a partir do código fonte (não compilado), adiciona src/ ao sys.path
+if not getattr(sys, "frozen", False):
+    src_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
+    if src_path not in sys.path:
+        sys.path.insert(0, src_path)
 
 from enterprise_qr_gen.ui import QRCodeGeneratorApp
 

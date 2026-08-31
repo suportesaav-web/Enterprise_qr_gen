@@ -1,12 +1,14 @@
 import os
 import sys
-import io
 import tempfile
 import pytest
 from PIL import Image
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from qr_generator import normalizar_e_validar_url, QRGeneratorEngine
+# Adiciona o diretório src ao path de importação
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
+
+from enterprise_qr_gen.validators import normalizar_e_validar_url
+from enterprise_qr_gen.engine import QRGeneratorEngine
 
 
 def test_normalizar_e_validar_url_sucesso():
@@ -51,7 +53,6 @@ def test_qr_generator_engine_gerar_imagem_simples():
 
 
 def test_qr_generator_engine_com_logo():
-    # Criar um logo temporário em memória
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
         tmp_path = tmp.name
         logo_img = Image.new("RGBA", (100, 100), color=(255, 0, 0, 255))
@@ -137,4 +138,3 @@ def test_qr_generator_engine_clipboard():
     if sys.platform == "win32":
         res = QRGeneratorEngine.copiar_para_clipboard(img)
         assert res is True
-

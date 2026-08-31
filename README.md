@@ -1,97 +1,164 @@
-# Enterprise QR Gen v4.0
+<!-- Enterprise QR Gen - Documentação Oficial em HTML5 -->
+<header align="center">
+  <img src="assets/logo_saavedra.png" alt="Logotipo Saavedra Tecnologia em Saúde" width="220" />
+  <h1>Enterprise QR Gen v4.0</h1>
+  <p><strong>Suíte Desktop Corporativa para Geração de QR Codes Institucionais de Alta Resiliência</strong></p>
 
-O **Enterprise QR Gen** é uma suíte de automação desktop corporativa desenvolvida para otimizar a criação de QR Codes personalizados, integrando links corporativos a logotipos institucionais de forma padronizada e segura.
+  <p>
+    <img src="https://img.shields.io/badge/Vers%C3%A3o-4.0.0-1a365d?style=for-the-badge" alt="Versão 4.0" />
+    <img src="https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge&logo=python" alt="Python 3.12" />
+    <img src="https://img.shields.io/badge/GUI-CustomTkinter-0284c7?style=for-the-badge" alt="CustomTkinter" />
+    <img src="https://img.shields.io/badge/Status-Est%C3%A1vel-success?style=for-the-badge" alt="Status Estável" />
+    <img src="https://img.shields.io/badge/Testes-100%25%20Aprovados-brightgreen?style=for-the-badge&logo=pytest" alt="Pytest 100%" />
+    <img src="https://img.shields.io/badge/Plataforma-Windows-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
+  </p>
+</header>
 
-Este projeto surgiu da necessidade de reduzir o tempo gasto na criação manual de ativos digitais para formulários e campanhas da Saavedra Tecnologia em Saúde, garantindo a identidade visual corporativa, processamento 100% offline e alta resiliência na leitura.
+<hr/>
 
----
+<main>
 
-## 🚀 Novidades da Versão 4.0
+  <section id="visao-geral">
+    <h2>🎯 1. Visão Geral do Produto</h2>
+    <article>
+      <p>
+        O <strong>Enterprise QR Gen</strong> é uma aplicação desktop desenvolvida para otimizar e padronizar a criação de QR Codes corporativos. A solução permite injetar links institucionais e sobrepor logotipos com cálculo automático de proporção, garantindo legibilidade perfeita e conformidade visual com as diretrizes da <em>Saavedra Tecnologia em Saúde</em>.
+      </p>
+      <ul>
+        <li><strong>🔒 Segurança de Dados:</strong> Processamento 100% local e offline (sem envio de dados ou links para servidores de terceiros).</li>
+        <li><strong>⚡ Alta Resiliência:</strong> Nível máximo de redundância (<code>ERROR_CORRECT_H</code>), permitindo sobreposição de logos e leitura em ambientes adversos.</li>
+        <li><strong>📋 Clipboard do Windows:</strong> Copie o QR Code diretamente para a área de transferência em alta definição para colar em e-mails e apresentações (<code>Ctrl+V</code>).</li>
+        <li><strong>📦 Geração em Massa:</strong> Processamento assíncrono em lote a partir de arquivos <code>.csv</code> ou <code>.txt</code> com barra de progresso em tempo real.</li>
+      </ul>
+    </article>
+  </section>
 
-- **Estrutura em Abas:**
-  - **Gerador Individual:** Criação refinada de QR Codes sob demanda.
-  - **Geração em Lote (Batch Generation):** Processamento simultâneo a partir de planilhas `.csv` ou listas `.txt` com barra de progresso em tempo real.
-- **Paletas e Presets Rápidos:**
-  - *Saavedra Oficial* (Azul corporativo `#1a365d` com fundo branco)
-  - *Dark Neon* (Ciano neon `#00d2ff` com fundo grafite `#111827`)
-  - *Verde Saúde* (Verde `#047857` com fundo branco)
-  - *Clássico P&B* (Preto `#000000` com fundo branco)
-  - *Personalizado* (Seletores livres de cores nativos do sistema)
-- **Área de Transferência Integrada (Clipboard):** Botão para copiar a imagem diretamente para a área de transferência do Windows (pronto para colar em e-mails, apresentações ou documentos com `Ctrl+V`).
-- **Resoluções de Exportação Customizáveis:**
-  - Normal (~450px) para telas e web.
-  - Alta Resolução (~1200px) para material impresso em folha A4.
-  - Ultra HD (~2400px) para banners, outdoors e materiais de grande porte.
-- **Múltiplos Formatos de Arquivo:**
-  - Suporte nativo para exportação em `.png`, `.jpg`, `.pdf` e vetor `.svg`.
-- **Suíte de Testes Automatizados:** Testes unitários com `pytest` cobrindo validação de URLs, motor de renderização, injeção de logo e geração em lote.
+  <hr/>
 
----
+  <section id="estrutura-projeto">
+    <h2>🏛️ 2. Arquitetura e Organização Modular</h2>
+    <p>O projeto foi reestruturado seguindo as melhores práticas de Clean Code e arquitetura em camadas:</p>
+    <pre><code>Enterprise_qr_gen/
+├── assets/                          # Logotipos e ativos visuais estáticos
+│   ├── logo_saavedra.png
+│   └── qrcode_saavedra_formulario.png
+├── docs/                            # Manuais técnicos e documentação oficial
+│   └── confluence_docs.md
+├── src/                             # Pacote principal da aplicação
+│   └── enterprise_qr_gen/
+│       ├── __init__.py              # Módulo de inicialização e exportações
+│       ├── validators.py            # Sanitização e validação de URLs
+│       ├── engine.py                # Motor de geração (PIL, SVG, Clipboard, Lote)
+│       └── ui.py                    # Interface gráfica em CustomTkinter
+├── tests/                           # Suíte de testes automatizados com pytest
+│   ├── __init__.py
+│   └── test_qr_generator.py
+├── .gitignore                       # Ignora binários, caches e arquivos de release
+├── README.md                        # Documentação em padrão semântico HTML5
+├── requirements.txt                 # Dependências do projeto
+├── run.py                           # Ponto de entrada oficial da aplicação
+└── qr_generator.py                  # Wrapper para compatibilidade retroativa
+</code></pre>
+  </section>
 
-## 🛠 Tecnologias Utilizadas
+  <hr/>
 
-- **Linguagem:** Python 3
-- **Interface Gráfica:** CustomTkinter (`customtkinter`) & Tkinter
-- **Processamento Gráfico:** Pillow (`PIL`) & `qrcode` (com `ERROR_CORRECT_H`)
-- **Vetorização:** `qrcode.image.svg`
-- **Testes Unitários:** `pytest`
-- **Compilação:** `pyinstaller`
+  <section id="paletas-e-recursos">
+    <h2>🎨 3. Paletas de Cores e Resoluções</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Preset Institucional</th>
+          <th>Cor do QR</th>
+          <th>Cor do Fundo</th>
+          <th>Aplicação Recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Saavedra Oficial</strong></td>
+          <td><code>#1a365d</code> (Azul Corporativo)</td>
+          <td><code>#ffffff</code> (Branco)</td>
+          <td>Formulários padrão e papel timbrado</td>
+        </tr>
+        <tr>
+          <td><strong>Dark Neon</strong></td>
+          <td><code>#00d2ff</code> (Ciano Neon)</td>
+          <td><code>#111827</code> (Grafite Escuro)</td>
+          <td>Monitores e apresentações digitais</td>
+        </tr>
+        <tr>
+          <td><strong>Verde Saúde</strong></td>
+          <td><code>#047857</code> (Verde)</td>
+          <td><code>#ffffff</code> (Branco)</td>
+          <td>Campanhas clínicas e bem-estar</td>
+        </tr>
+        <tr>
+          <td><strong>Clássico P&B</strong></td>
+          <td><code>#000000</code> (Preto)</td>
+          <td><code>#ffffff</code> (Branco)</td>
+          <td>Impressões monocromáticas</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
----
+  <hr/>
 
-## ⚙️ Como Utilizar
+  <section id="guia-de-uso">
+    <h2>🚀 4. Guia Rápido de Instalação e Uso</h2>
+    
+    <details open>
+      <summary><strong>💻 Execução em Ambiente de Desenvolvimento</strong></summary>
+      <br/>
+      <ol>
+        <li>Clone este repositório:
+          <pre><code>git clone https://github.com/ojoesevero/Enterprise_qr_gen.git</code></pre>
+        </li>
+        <li>Instale as dependências:
+          <pre><code>pip install -r requirements.txt</code></pre>
+        </li>
+        <li>Execute a aplicação:
+          <pre><code>python run.py</code></pre>
+        </li>
+        <li>Execute os testes automatizados:
+          <pre><code>python -m pytest</code></pre>
+        </li>
+      </ol>
+    </details>
 
-### Executando em Desenvolvimento:
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/suportesaav-web/Enterprise_qr_gen.git
-   ```
-2. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Execute o aplicativo:
-   ```bash
-   python qr_generator.py
-   ```
-4. Para executar a suíte de testes:
-   ```bash
-   python -m pytest
-   ```
+    <br/>
 
-### Geração Individual:
-1. Digite o link (o sistema insere `https://` automaticamente se necessário).
-2. (Opcional) Selecione seu logotipo em **Procurar...**.
-3. Escolha o preset de cores ou defina cores customizadas.
-4. Escolha a resolução desejada.
-5. Clique em **Gerar Preview**.
-6. Clique em **Copiar Imagem** para a Área de Transferência ou **Salvar Arquivo** (`.png`, `.jpg`, `.pdf`, `.svg`).
+    <details>
+      <summary><strong>📁 Formato do Arquivo de Lote (CSV / TXT)</strong></summary>
+      <br/>
+      <p>Crie um arquivo <code>.csv</code> com as URLs na primeira coluna e nomes de arquivo opcionais na segunda:</p>
+      <pre><code>https://saavedra.com.br/formulario-medico,qr_formulario_medico
+https://saavedra.com.br/pesquisa-satisfacao,qr_pesquisa_satisfacao
+https://saavedra.com.br/atendimento,qr_suporte_web</code></pre>
+    </details>
+  </section>
 
-### Geração em Lote:
-1. Acesse a aba **Geração em Lote**.
-2. Selecione um arquivo `.csv` ou `.txt` formatado como:
-   ```csv
-   https://saavedra.com.br/formulario1,qrcode_atendimento
-   https://saavedra.com.br/pesquisa,qrcode_pesquisa_satisfacao
-   ```
-3. Escolha a pasta onde os arquivos gerados serão salvos.
-4. Clique em **Iniciar Geração em Lote** e acompanhe a barra de progresso.
+  <hr/>
 
----
+  <section id="build-e-deploy">
+    <h2>📦 5. Compilação Standalone (PyInstaller)</h2>
+    <p>Para gerar o executável <code>.exe</code> independente para Windows:</p>
+    <pre><code>pyinstaller --noconfirm --onedir --windowed --collect-all customtkinter run.py</code></pre>
+    <p>O binário final será gerado dentro da pasta <code>dist/run/run.exe</code>.</p>
+  </section>
 
-## 📦 Compilação do Executável (.exe)
+</main>
 
-Para gerar a versão standalone portátil:
-```bash
-pyinstaller --noconfirm --onedir --windowed --collect-all customtkinter qr_generator.py
-```
-O executável final estará localizado em `dist/qr_generator/qr_generator.exe`.
+<hr/>
 
----
-
-## 👨‍💻 Autoria & Suporte Técnico
-
-- **Desenvolvedor:** Jonatan Severo
-- 📧 **E-mail de Suporte:** [suporte.saav@saavedra.com.br](mailto:suporte.saav@saavedra.com.br)
-- 💼 **LinkedIn:** [linkedin.com/in/jonatanfsevero](https://www.linkedin.com/in/jonatanfsevero/)
-- 🏢 **Unidade de Negócio:** Saavedra Suporte Web
+<footer align="center">
+  <h3>👨‍💻 Autoria e Suporte Técnico</h3>
+  <p><strong>Desenvolvedor Principal:</strong> Jonatan Severo</p>
+  <p>
+    📧 <strong>E-mail de Suporte:</strong> <a href="mailto:suporte.saav@saavedra.com.br">suporte.saav@saavedra.com.br</a> &nbsp;|&nbsp;
+    💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jonatanfsevero/" target="_blank">linkedin.com/in/jonatanfsevero</a> &nbsp;|&nbsp;
+    🏢 <strong>Unidade:</strong> Saavedra Suporte Web
+  </p>
+  <p><sub>© 2026 Saavedra Tecnologia em Saúde. Todos os direitos reservados.</sub></p>
+</footer>

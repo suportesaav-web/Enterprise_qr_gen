@@ -153,12 +153,24 @@ https://saavedra.com.br/atendimento,qr_suporte_web</code></pre>
 <hr/>
 
 <footer align="center">
-  <h3>👨‍💻 Autoria e Suporte Técnico</h3>
-  <p><strong>Desenvolvedor Principal:</strong> Jonatan Severo</p>
-  <p>
-    📧 <strong>E-mail de Suporte:</strong> <a href="mailto:suporte.saav@saavedra.com.br">suporte.saav@saavedra.com.br</a> &nbsp;|&nbsp;
-    💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jonatanfsevero/" target="_blank">linkedin.com/in/jonatanfsevero</a> &nbsp;|&nbsp;
-    🏢 <strong>Unidade:</strong> Saavedra Suporte Web
-  </p>
-  <p><sub>© 2026 Saavedra Tecnologia em Saúde. Todos os direitos reservados.</sub></p>
+  <h2>👨‍💻 Autoria & Suporte Corporativo</h2>
+  <div align="center">
+    <table width="80%">
+      <tbody>
+        <tr>
+          <td width="30%" align="center">
+            <img src="https://img.shields.io/badge/SAAVEDRA-Portal-DC4405?style=for-the-badge&logo=shield&logoColor=white" alt="Saavedra" /><br><br>
+            <strong>Saavedra Suporte Web</strong>
+          </td>
+          <td width="70%" align="left">
+            <strong>Desenvolvedor Principal:</strong> Jonatan Severo<br>
+            📧 <strong>E-mail:</strong> <a href="mailto:suporte.saav@saavedra.com.br">suporte.saav@saavedra.com.br</a><br>
+            💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/jonatanfsevero/" target="_blank">linkedin.com/in/jonatanfsevero</a><br>
+            🏢 <strong>Organização:</strong> Saavedra Representações e Distribuição
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><sub>Desenvolvido com excelência para uso corporativo exclusivo da Saavedra. Todos os direitos reservados.</sub></p>
 </footer>

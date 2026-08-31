@@ -56,8 +56,7 @@
 ├── .gitignore                       # Ignora binários, caches e arquivos de release
 ├── README.md                        # Documentação em padrão semântico HTML5
 ├── requirements.txt                 # Dependências do projeto
-├── run.py                           # Ponto de entrada oficial da aplicação
-└── qr_generator.py                  # Wrapper para compatibilidade retroativa
+└── run.py                           # Ponto de entrada oficial da aplicação
 </code></pre>
   </section>
 

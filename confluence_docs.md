@@ -1,67 +1,77 @@
-# Enterprise QR Gen v3.0 - Manual Oficial
+# Enterprise QR Gen v4.0 - Manual Oficial
 
-> Documentação oficial do gerador de QR Codes corporativos da Saavedra Tecnologia em Saúde.
+> Documentação oficial do gerador e processador corporativo de QR Codes da Saavedra Tecnologia em Saúde.
 
 ---
 
 ## 🎯 1. Visão Geral do Produto
-O **Enterprise QR Gen** é uma aplicação desktop desenvolvida para a criação automatizada e customizável de QR Codes institucionais. O sistema garante o uso padronizado da identidade visual da empresa, eliminando riscos de envio de links sensíveis a servidores externos e evitando marcas d'água de geradores online de terceiros.
+O **Enterprise QR Gen v4.0** é uma solução desktop desenvolvida para a criação individual e em lote de QR Codes corporativos de alta resiliência com identidade visual personalizada e segura.
 
 ### Principais Benefícios:
-* **Segurança de Dados:** Processamento 100% offline (local).
-* **Alta Resiliência:** Nível de correção de erro máximo (`ERROR_CORRECT_H`), suportando a sobreposição de logos.
-* **Agilidade:** Interface moderna e visualização em tempo real (Preview).
+* **Segurança da Informação:** Processamento 100% offline e local, garantindo que nenhum link interno ou sensível trafegue em servidores de terceiros.
+* **Alta Resiliência:** Nível de correção de erro máximo (`ERROR_CORRECT_H`), permitindo a inclusão de logotipos institucionais sem perda de legibilidade.
+* **Área de Transferência Rápida:** Copie a imagem gerada diretamente para o clipboard do Windows para colagem ágil em e-mails e apresentações.
+* **Exportação Multiformato & Resolução:** Suporte a PNG, JPG, PDF e vetores SVG com resoluções de até 2400px (Ultra HD).
+* **Geração em Massa:** Motor de processamento assíncrono para conversão em lote a partir de planilhas CSV.
 
 ---
 
 ## 🚀 2. Guia de Uso (Para Usuários Finais)
 
-Para utilizar o sistema, baixe a versão mais recente na página de Releases do repositório, extraia a pasta e clique duas vezes em `qr_generator.exe`.
+Para utilizar o sistema, baixe a versão mais recente na página de Releases do repositório, extraia a pasta e execute `qr_generator.exe`.
 
-**Passo a passo de geração:**
-1. **URL de Destino:** Digite a URL que o QR Code deverá redirecionar no campo superior. (O sistema adiciona `https://` automaticamente se esquecido).
-2. **Logotipo (Opcional):** Clique em "Procurar..." e selecione um arquivo de imagem (PNG, JPG, etc).
-3. **Cores:** Clique nos botões "Cor do QR" e "Cor de Fundo" para alinhar o visual à sua campanha de marketing.
-4. **Gerar Preview:** Clique no botão azul para visualizar como o código ficará.
-5. **Exportação:** Se o resultado estiver correto, clique no botão verde **"Salvar Imagem"** e escolha a pasta de destino.
+### 2.1 Geração Individual
+1. **URL de Destino:** Digite a URL no campo superior. O sistema adiciona `https://` automaticamente se omitido.
+2. **Logotipo (Opcional):** Clique em "Procurar..." e selecione uma imagem PNG ou JPG corporativa.
+3. **Paleta de Cores:** Selecione um dos presets institucionais (Saavedra Oficial, Dark Neon, Verde Saúde, Clássico) ou escolha cores personalizadas.
+4. **Resolução:** Escolha entre Normal (~450px), Alta Resolução (~1200px) ou Ultra HD (~2400px).
+5. **Preview:** Clique em **Gerar Preview** para verificar o alinhamento visual.
+6. **Ações:**
+   - Clique em **"Copiar Imagem"** para colar instantaneamente em outros programas via `Ctrl+V`.
+   - Clique em **"Salvar Arquivo"** para salvar em formato `.png`, `.jpg`, `.pdf` ou `.svg`.
+
+### 2.2 Geração em Lote (Batch)
+1. Acesse a aba **"Geração em Lote"**.
+2. Clique em **"Selecionar Arquivo..."** e escolha um arquivo CSV ou TXT contendo as URLs e nomes desejados (ex: `https://link.com,nome_do_arquivo`).
+3. Clique em **"Selecionar Pasta..."** para definir o diretório onde todos os arquivos serão salvos.
+4. Clique em **"Iniciar Geração em Lote"** e acompanhe o log e a barra de progresso em tempo real.
 
 ---
 
 ## ⚙️ 3. Guia de Arquitetura e Deploy (Para TI e Desenvolvedores)
 
-A aplicação foi construída em **Python 3** utilizando as bibliotecas `customtkinter` (UI), `qrcode` (Grid Matricial) e `Pillow` (Processamento de Imagem).
+A aplicação foi desenvolvida em **Python 3.12** utilizando as bibliotecas `customtkinter`, `qrcode`, `Pillow` e `pytest`.
 
-### Processo de Compilação (Build)
-Para gerar um novo executável quando houverem alterações no código:
-1. Abra o terminal na raiz do projeto.
-2. Instale as dependências: `pip install -r requirements.txt`
-3. Execute o empacotador:
-   ```bash
-   pyinstaller --noconfirm --onedir --windowed --collect-all customtkinter qr_generator.py
-   ```
-4. O aplicativo finalizado ficará disponível dentro de `dist/qr_generator/`.
+### Executando Testes Unitários
+```bash
+python -m pytest
+```
 
-### Como Publicar uma Nova Release no GitHub
-Para disponibilizar atualizações para a equipe:
-1. Compacte a pasta `dist/qr_generator` gerando o arquivo `qr_generator.zip`.
-2. Acesse a guia **Releases** no repositório do GitHub.
+### Processo de Compilação (Build Executável)
+Para gerar o binário executável portátil no Windows:
+```bash
+pyinstaller --noconfirm --onedir --windowed --collect-all customtkinter qr_generator.py
+```
+O pacote compilado estará disponível em `dist/qr_generator/`.
+
+### Como Publicar uma Nova Release
+1. Compacte a pasta `dist/qr_generator` gerando o arquivo `Enterprise_QR_Gen_v4.0.zip`.
+2. Acesse a guia **Releases** no repositório GitHub.
 3. Clique em **Draft a new release**.
-4. Crie uma nova *Tag* (ex: `v3.1`).
-5. Preencha o título e as notas de atualização (Changelog).
-6. Arraste e solte o arquivo `qr_generator.zip` na caixa de binários ("Attach binaries").
-7. Clique em **Publish release**.
+4. Crie a tag `v4.0`.
+5. Anexe o arquivo `.zip` e clique em **Publish release**.
 
 ---
 
 ## 🛡️ 4. Solução de Problemas (Troubleshooting)
-* **Windows Defender bloqueando o aplicativo:** Como o `.exe` é gerado via PyInstaller e não possui um certificado Code Signing pago, o Windows pode marcá-lo como "Software Desconhecido". A equipe de Infraestrutura pode criar uma exceção para o caminho do arquivo via GPO ou o usuário pode clicar em "Mais Informações" -> "Executar assim mesmo" na tela do SmartScreen.
-* **Logo cortando ou dificultando a leitura:** Tente gerar o QR Code com uma versão do logo que possua um ícone mais quadrado, ou diminua os espaços em branco na própria imagem original do logo.
+* **Aviso do Windows SmartScreen:** Como o executável não possui certificado digital comercial pago (EV Code Signing), o Windows pode exibir um aviso. Basta clicar em "Mais Informações" -> "Executar assim mesmo".
+* **Contraste de QR Code:** Certifique-se de manter contraste adequado entre a cor dos módulos (escura) e a cor de fundo (clara) para evitar dificuldades de leitura em aparelhos móveis.
 
 ---
 
-## 👨‍💻 5. INFORMAÇÕES DE AUTORIA & SUPORTE TÉCNICO
-Para dúvidas arquiteturais, solicitações de alterações ou suporte técnico nesta solução:
-- **Desenvolvedor Principal:** Jonatan Severo
+## 👨‍💻 5. Autoria & Suporte Técnico
+
+- **Desenvolvedor:** Jonatan Severo
 - 📧 **E-mail de Suporte:** [suporte.saav@saavedra.com.br](mailto:suporte.saav@saavedra.com.br)
-- 💼 **Perfil Profissional LinkedIn:** [linkedin.com/in/jonatanfsevero](https://www.linkedin.com/in/jonatanfsevero/)
+- 💼 **LinkedIn:** [linkedin.com/in/jonatanfsevero](https://www.linkedin.com/in/jonatanfsevero/)
 - 🏢 **Unidade de Negócio:** Saavedra Suporte Web
